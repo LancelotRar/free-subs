@@ -1,5 +1,5 @@
 # 机场设置锚点
-base-provider: &base-provider { type: http, interval: 3600, proxy: DIRECT, header: { User-Agent: ['clash.meta', 'clash-verge', 'mihomo'] }, health-check: { enable: true, interval: 1800, lazy: true, url: https://www.gstatic.com/generate_204 } }
+base-provider: &base-provider { type: http, interval: 3600, proxy: DIRECT, header: { User-Agent: ['clash.meta', 'clash-verge', 'mihomo'] }, health-check: { enable: true, interval: 600, lazy: true, url: https://www.gstatic.com/generate_204 } }
 # 过滤器锚点
 base-filter-hk: &base-filter-hk { filter: '(?i)(港|🇭🇰|(?<![A-Za-z])HK(?![A-Za-z])|Hong|HKG)', icon: https://cdn.jsdmirror.com/gh/LancelotRar/policy-icon-set@main/IconSet/Color/Hong_Kong.png }
 base-filter-sg: &base-filter-sg { filter: '(?i)(坡|狮城|🇸🇬|(?<![A-Za-z])SG(?![A-Za-z])|Singapore|SGP)', icon: https://cdn.jsdmirror.com/gh/LancelotRar/policy-icon-set@main/IconSet/Color/Singapore.png }
@@ -16,16 +16,19 @@ base-filter-masque: &base-filter-masque { filter: '(?i)(MASQUE)', icon: https://
 base-filter-dial: &base-filter-dial { exclude-filter: '(?i)(VPNGATE|日|🇯🇵|东京|大阪|京都|Tokyo|Osaka|Kyoto|(?<![A-Za-z])JP(?![A-Za-z])|Japan|JPN|韩|🇰🇷|韓|首尔|南朝鲜|Seoul|Busan|(?<![A-Za-z])KR(?![A-Za-z])|KOR|Korea)', icon: https://cdn.jsdmirror.com/gh/LancelotRar/policy-icon-set@main/IconSet/Color/AbemaTV.png }
 base-filter-other: &base-filter-other { exclude-filter: '(?i)(港|🇭🇰|(?<![A-Za-z])HK(?![A-Za-z])|Hong|HKG|坡|狮城|🇸🇬|(?<![A-Za-z])SG(?![A-Za-z])|Singapore|SGP|日|🇯🇵|东京|大阪|京都|Tokyo|Osaka|Kyoto|(?<![A-Za-z])JP(?![A-Za-z])|Japan|JPN|韩|🇰🇷|韓|首尔|南朝鲜|Seoul|Busan|(?<![A-Za-z])KR(?![A-Za-z])|KOR|Korea|美|🇺🇸|纽约|洛杉矶|旧金山|芝加哥|休斯顿|迈阿密|西雅图|波士顿|华盛顿|拉斯维加斯|圣何塞|New York|Los Angeles|San Francisco|Chicago|Houston|Miami|Seattle|Boston|Washington|Las Vegas|(?<![A-Za-z])US(?![A-Za-z])|(?<![A-Za-z])USA(?![A-Za-z])|America|United States|台|🇹🇼|高雄|Kaohsiung|(?<![A-Za-z])TW(?![A-Za-z])|TWN|tai|TPE|优选|马来西亚|🇲🇾|(?<![A-Za-z])MY(?![A-Za-z])|Malaysia|MYS|德国|🇩🇪|法兰克福|Frankfurt|Berlin|(?<![A-Za-z])DE(?![A-Za-z])|Germany|GER|澳大利亚|澳洲|🇦🇺|悉尼|墨尔本|Sydney|Melbourne|(?<![A-Za-z])AU(?![A-Za-z])|Australia|AUS|VPNGATE|MASQUE)', icon: https://cdn.jsdmirror.com/gh/LancelotRar/policy-icon-set@main/IconSet/Color/World_Map.png }
 # 默认策略锚点
-urltest-first: &urltest-first { type: select, proxies: [自动选择, 直连策略, 手动选择, 负载均衡, MASQUE节点, VPNGATE节点, 优选域名, 美国, 新加坡, 香港, 日本, 韩国, 马来西亚, 德国, 澳大利亚, 台湾省, 其他节点, '🏅利群公益🏅TG:@liqunchannel'] }
-direct-first: &direct-first { type: select, proxies: [直连策略, 自动选择, 手动选择, 负载均衡, MASQUE节点, VPNGATE节点, 优选域名, 美国, 新加坡, 香港, 日本, 韩国, 马来西亚, 德国, 澳大利亚, 台湾省, 其他节点, '🏅利群公益🏅TG:@liqunchannel'] }
+urltest-first: &urltest-first { type: select, proxies: [自动选择, 直连策略, 手动选择, MASQUE节点, VPNGATE节点, 优选域名, 美国, 新加坡, 香港, 日本, 韩国, 马来西亚, 德国, 澳大利亚, 台湾省, 其他节点, '🏅利群公益🏅TG:@liqunchannel'] }
+direct-first: &direct-first { type: select, proxies: [直连策略, 自动选择, 手动选择, MASQUE节点, VPNGATE节点, 优选域名, 美国, 新加坡, 香港, 日本, 韩国, 马来西亚, 德国, 澳大利亚, 台湾省, 其他节点, '🏅利群公益🏅TG:@liqunchannel'] }
 # 前置代理
-base-dial: &base-dial { type: select, proxies: [前置代理-自动, 优选域名, MASQUE节点, 美国, 新加坡, 香港, 台湾省, 马来西亚, 德国, 澳大利亚, 其他节点] }
+base-dial-select: &base-dial-select { type: select, proxies: [前置代理-自动, 优选域名, MASQUE节点, 美国, 新加坡, 香港, 台湾省, 马来西亚, 德国, 澳大利亚, 其他节点] }
 # 基础策略锚点
 base-direct: &base-direct { type: select, hidden: false, proxies: [直连|双栈, 直连|IPv4优先, 直连|IPv6优先, 直连|仅IPv4] }
 base-select: &base-select { type: select, empty-fallback: REJECT, include-all: true, exclude-type: Direct, hidden: false, url: https://www.gstatic.com/generate_204 }
-base-urltest-hidden-true: &base-urltest-hidden-true { type: url-test, interval: 1800, lazy: true, timeout: 3000, max-failed-times: 2, empty-fallback: REJECT, include-all: true, exclude-type: Direct, tolerance: 200, hidden: true, url: https://www.gstatic.com/generate_204 }
-base-urltest-hidden-false: &base-urltest-hidden-false { type: url-test, interval: 1800, lazy: true, timeout: 3000, max-failed-times: 2, empty-fallback: REJECT, include-all: true, exclude-type: Direct, tolerance: 200, hidden: false, url: https://www.gstatic.com/generate_204 }
-base-loadbalance: &base-loadbalance { type: load-balance, interval: 1800, lazy: true, timeout: 3000, max-failed-times: 2, empty-fallback: REJECT, include-all: true, exclude-type: Direct, strategy: sticky-sessions, hidden: true, url: https://www.gstatic.com/generate_204 }
+base-urltest-hidden-true: &base-urltest-hidden-true { type: url-test, interval: 600, lazy: true, timeout: 3000, max-failed-times: 2, empty-fallback: REJECT, include-all: true, exclude-type: Direct, tolerance: 200, hidden: true, url: https://www.gstatic.com/generate_204 }
+base-urltest-hidden-false: &base-urltest-hidden-false { type: url-test, interval: 600, lazy: true, timeout: 3000, max-failed-times: 2, empty-fallback: REJECT, include-all: true, exclude-type: Direct, tolerance: 200, hidden: false, url: https://www.gstatic.com/generate_204 }
+base-loadbalance: &base-loadbalance { type: load-balance, interval: 600, lazy: true, timeout: 3000, max-failed-times: 2, empty-fallback: REJECT, include-all: true, exclude-type: Direct, strategy: consistent-hashing, hidden: true, url: https://www.gstatic.com/generate_204 }
+# masque 特殊延迟
+base-masque-urltest-hidden-true: &base-masque-urltest-hidden-true { type: url-test, interval: 600, lazy: true, timeout: 5000, max-failed-times: 2, empty-fallback: REJECT, include-all: true, exclude-type: Direct, tolerance: 200, hidden: true, url: https://www.gstatic.com/generate_204 }
+base-masque-loadbalance: &base-masque-loadbalance { type: load-balance, interval: 600, lazy: true, timeout: 5000, max-failed-times: 2, empty-fallback: REJECT, include-all: true, exclude-type: Direct, strategy: consistent-hashing, hidden: true, url: https://www.gstatic.com/generate_204 }
 # 规则集锚点
 base-ruleset-dn: &base-ruleset-dn { type: http, behavior: domain, proxy: DIRECT, format: mrs, interval: 86400 }
 base-ruleset-ip: &base-ruleset-ip { type: http, behavior: ipcidr, proxy: DIRECT, format: mrs, interval: 86400 }
@@ -71,11 +74,17 @@ dns:
   fake-ip-filter:  ['*', 'rule-set:private', 'rule-set:fakeip-filter','rule-set:cn']
   default-nameserver: ['223.5.5.5', '119.29.29.29']
   proxy-server-nameserver: ['https://dns.alidns.com/dns-query#DIRECT', 'https://doh.pub/dns-query#DIRECT']
-  nameserver: ['https://dns.google/dns-query#打包代理', 'https://cloudflare-dns.com/dns-query#打包代理']
-  direct-nameserver: ['223.6.6.6', '119.29.29.29']
+  nameserver: ['https://dns.google/dns-query#自动选择', 'https://cloudflare-dns.com/dns-query#自动选择']
+  direct-nameserver: ['https://dns.alidns.com/dns-query#DIRECT', 'https://doh.pub/dns-query#DIRECT']
+  direct-nameserver-follow-policy: true
   nameserver-policy:
+    '*': system
     'rule-set:private': system
-    'rule-set:cn': ['223.5.5.5', '119.29.29.29']
+    'rule-set:cn': ['https://dns.alidns.com/dns-query#DIRECT', 'https://doh.pub/dns-query#DIRECT']
+  fallback: ['https://dns.alidns.com/dns-query#DIRECT', 'https://doh.pub/dns-query#DIRECT']
+  fallback-lazy-query: true
+  fallback-filter:
+    geoip: false    
 
 hosts:
   'dns.alidns.com': ['223.5.5.5', '223.6.6.6']
@@ -99,7 +108,6 @@ proxy-groups:
   - { name: 规则之外, <<: *urltest-first, icon: https://cdn.jsdmirror.com/gh/LancelotRar/policy-icon-set@main/IconSet/Color/Drill.png }
   - { name: 自动选择, <<: *base-urltest-hidden-false, icon: https://cdn.jsdmirror.com/gh/LancelotRar/policy-icon-set@main/IconSet/Color/LinkCube.png }
   - { name: 手动选择, <<: *base-select, icon: https://cdn.jsdmirror.com/gh/LancelotRar/policy-icon-set@main/IconSet/Color/Clubhouse.png }
-  - { name: 负载均衡, <<: *base-loadbalance, icon: https://cdn.jsdmirror.com/gh/LancelotRar/policy-icon-set@main/IconSet/Color/friDay.png }
   - { name: 直连策略, <<: *base-direct, icon: https://cdn.jsdmirror.com/gh/LancelotRar/policy-icon-set@main/IconSet/Color/Auto.png }
 
   - { name: Cloudflare, <<: *direct-first, icon: https://cdn.jsdmirror.com/gh/LancelotRar/policy-icon-set@main/IconSet/Color/Cloudflare.png }
@@ -108,24 +116,24 @@ proxy-groups:
   - { name: Youtube, <<: *urltest-first, icon: https://cdn.jsdmirror.com/gh/LancelotRar/policy-icon-set@main/IconSet/Color/YouTube.png }
   - { name: AI, <<: *urltest-first, icon: https://cdn.jsdmirror.com/gh/LancelotRar/policy-icon-set@main/IconSet/Color/AI.png }
   - { name: Opencode, <<: *direct-first, icon: https://cdn.jsdmirror.com/gh/LancelotRar/policy-icon-set@main/IconSet/Additional/Opencode.png }
-  - { name: 前置代理, <<: *base-dial, icon: https://cdn.jsdmirror.com/gh/LancelotRar/policy-icon-set@main/IconSet/Color/AbemaTV.png }
+  - { name: 前置代理, <<: *base-dial-select, icon: https://cdn.jsdmirror.com/gh/LancelotRar/policy-icon-set@main/IconSet/Color/AbemaTV.png }
 
-  - { name: MASQUE节点, <<: [*base-filter-masque, *base-select], proxies: [MASQUE节点-自动] }
-  - { name: VPNGATE节点, <<: [*base-filter-vpngate, *base-select], proxies: [VPNGATE节点-自动] }
-  - { name: 优选域名, <<: [*base-filter-yxym, *base-select], proxies: [优选域名-自动] }
-  - { name: 美国, <<: [*base-filter-us, *base-select], proxies: [美国-自动] }
-  - { name: 新加坡, <<: [*base-filter-sg, *base-select], proxies: [新加坡-自动] }
-  - { name: 香港, <<: [*base-filter-hk, *base-select], proxies: [香港-自动] }
-  - { name: 日本, <<: [*base-filter-jp, *base-select], proxies: [日本-自动] }
-  - { name: 韩国, <<: [*base-filter-kr, *base-select], proxies: [韩国-自动] }
-  - { name: 马来西亚, <<: [*base-filter-my, *base-select], proxies: [马来西亚-自动] }
-  - { name: 德国, <<: [*base-filter-de, *base-select], proxies: [德国-自动] }
-  - { name: 澳大利亚, <<: [*base-filter-au, *base-select], proxies: [澳大利亚-自动] }
-  - { name: 台湾省, <<: [*base-filter-tw, *base-select], proxies: [台湾省-自动] }
-  - { name: 其他节点, <<: [*base-filter-other, *base-select], proxies: [其他节点-自动] }
+  - { name: MASQUE节点, <<: [*base-filter-masque, *base-select], proxies: [MASQUE节点-自动, MASQUE节点-均衡] }
+  - { name: VPNGATE节点, <<: [*base-filter-vpngate, *base-select], proxies: [VPNGATE节点-自动, VPNGATE节点-均衡] }
+  - { name: 优选域名, <<: [*base-filter-yxym, *base-select], proxies: [优选域名-自动, 优选域名-均衡] }
+  - { name: 美国, <<: [*base-filter-us, *base-select], proxies: [美国-自动, 美国-均衡] }
+  - { name: 新加坡, <<: [*base-filter-sg, *base-select], proxies: [新加坡-自动, 新加坡-均衡] }
+  - { name: 香港, <<: [*base-filter-hk, *base-select], proxies: [香港-自动, 香港-均衡] }
+  - { name: 日本, <<: [*base-filter-jp, *base-select], proxies: [日本-自动, 日本-均衡] }
+  - { name: 韩国, <<: [*base-filter-kr, *base-select], proxies: [韩国-自动, 韩国-均衡] }
+  - { name: 马来西亚, <<: [*base-filter-my, *base-select], proxies: [马来西亚-自动, 马来西亚-均衡] }
+  - { name: 德国, <<: [*base-filter-de, *base-select], proxies: [德国-自动, 德国-均衡] }
+  - { name: 澳大利亚, <<: [*base-filter-au, *base-select], proxies: [澳大利亚-自动, 澳大利亚-均衡] }
+  - { name: 台湾省, <<: [*base-filter-tw, *base-select], proxies: [台湾省-自动, 台湾省-均衡] }
+  - { name: 其他节点, <<: [*base-filter-other, *base-select], proxies: [其他节点-自动, 其他节点-均衡] }
 
   - { name: 前置代理-自动, <<: [*base-urltest-hidden-true, *base-filter-dial] }
-  - { name: MASQUE节点-自动, <<: [*base-urltest-hidden-true, *base-filter-masque] }
+  - { name: MASQUE节点-自动, <<: [*base-masque-urltest-hidden-true, *base-filter-masque] }
   - { name: VPNGATE节点-自动, <<: [*base-urltest-hidden-true, *base-filter-vpngate] }
   - { name: 优选域名-自动, <<: [*base-urltest-hidden-true, *base-filter-yxym] }
   - { name: 美国-自动, <<: [*base-urltest-hidden-true, *base-filter-us] }
@@ -139,6 +147,20 @@ proxy-groups:
   - { name: 台湾省-自动, <<: [*base-urltest-hidden-true, *base-filter-tw] }
   - { name: 其他节点-自动, <<: [*base-urltest-hidden-true, *base-filter-other] }
 
+  - { name: MASQUE节点-均衡, <<: [*base-masque-loadbalance, *base-filter-masque] }
+  - { name: VPNGATE节点-均衡, <<: [*base-loadbalance, *base-filter-vpngate] }
+  - { name: 优选域名-均衡, <<: [*base-loadbalance, *base-filter-yxym] }
+  - { name: 美国-均衡, <<: [*base-loadbalance, *base-filter-us] }
+  - { name: 新加坡-均衡, <<: [*base-loadbalance, *base-filter-sg] }
+  - { name: 香港-均衡, <<: [*base-loadbalance, *base-filter-hk] }
+  - { name: 日本-均衡, <<: [*base-loadbalance, *base-filter-jp] }
+  - { name: 韩国-均衡, <<: [*base-loadbalance, *base-filter-kr] }
+  - { name: 马来西亚-均衡, <<: [*base-loadbalance, *base-filter-my] }
+  - { name: 德国-均衡, <<: [*base-loadbalance, *base-filter-de] }
+  - { name: 澳大利亚-均衡, <<: [*base-loadbalance, *base-filter-au] }
+  - { name: 台湾省-均衡, <<: [*base-loadbalance, *base-filter-tw] }
+  - { name: 其他节点-均衡, <<: [*base-loadbalance, *base-filter-other] }
+ 
 rule-providers:
 # domain-set
   cn: { <<: *base-ruleset-dn, url: https://cdn.jsdmirror.com/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/cn.mrs }
