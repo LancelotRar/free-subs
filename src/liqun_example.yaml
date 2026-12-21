@@ -84,7 +84,7 @@ dns:
   fallback: ['https://dns.alidns.com/dns-query#DIRECT', 'https://doh.pub/dns-query#DIRECT']
   fallback-lazy-query: true
   fallback-filter:
-    geoip: false    
+    geoip: false
 
 hosts:
   'dns.alidns.com': ['223.5.5.5', '223.6.6.6']
@@ -116,6 +116,7 @@ proxy-groups:
   - { name: Youtube, <<: *urltest-first, icon: https://cdn.jsdmirror.com/gh/LancelotRar/policy-icon-set@main/IconSet/Color/YouTube.png }
   - { name: AI, <<: *urltest-first, icon: https://cdn.jsdmirror.com/gh/LancelotRar/policy-icon-set@main/IconSet/Color/AI.png }
   - { name: Opencode, <<: *direct-first, icon: https://cdn.jsdmirror.com/gh/LancelotRar/policy-icon-set@main/IconSet/Additional/Opencode.png }
+  - { name: 影视app, <<: *direct-first, icon: https://cdn.jsdmirror.com/gh/LancelotRar/policy-icon-set@main/IconSet/Color/影视tv.png }
   - { name: 前置代理, <<: *base-dial-select, icon: https://cdn.jsdmirror.com/gh/LancelotRar/policy-icon-set@main/IconSet/Color/AbemaTV.png }
 
   - { name: MASQUE节点, <<: [*base-filter-masque, *base-select], proxies: [MASQUE节点-自动, MASQUE节点-均衡] }
@@ -160,7 +161,7 @@ proxy-groups:
   - { name: 澳大利亚-均衡, <<: [*base-loadbalance, *base-filter-au] }
   - { name: 台湾省-均衡, <<: [*base-loadbalance, *base-filter-tw] }
   - { name: 其他节点-均衡, <<: [*base-loadbalance, *base-filter-other] }
- 
+
 rule-providers:
 # domain-set
   cn: { <<: *base-ruleset-dn, url: https://cdn.jsdmirror.com/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/cn.mrs }
@@ -237,6 +238,8 @@ rules:
   - RULE-SET,googleip,Google,no-resolve
   - RULE-SET,telegram,Telegram
   - RULE-SET,telegramip,Telegram,no-resolve
+  - PROCESS-NAME,com.fongmi.android.tv,影视app
+  - PROCESS-NAME,com.koreplay.mobile,影视app
 # 代理组
   - DOMAIN-SUFFIX,telegram.bz,打包代理
   - RULE-SET,netflix,打包代理
