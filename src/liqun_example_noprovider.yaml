@@ -21,11 +21,11 @@ base-dial-select: &base-dial-select { type: select, proxies: [前置代理-自�
 # 基础策略锚点
 base-direct: &base-direct { type: select, hidden: false, url: https://connectivitycheck.platform.hicloud.com/generate_204, proxies: [直连|双栈, 直连|IPv4优先, 直连|IPv6优先, 直连|仅IPv4] }
 base-select: &base-select { type: select, empty-fallback: REJECT, include-all: true, exclude-type: Direct, hidden: false, url: https://www.gstatic.com/generate_204 }
-base-urltest-hidden-true: &base-urltest-hidden-true { type: url-test, interval: 600, lazy: true, timeout: 3000, max-failed-times: 2, empty-fallback: REJECT, include-all: true, exclude-type: Direct, tolerance: 200, hidden: true, url: https://www.gstatic.com/generate_204 }
-base-urltest-hidden-false: &base-urltest-hidden-false { type: url-test, interval: 600, lazy: true, timeout: 3000, max-failed-times: 2, empty-fallback: REJECT, include-all: true, exclude-type: Direct, tolerance: 200, hidden: false, url: https://www.gstatic.com/generate_204 }
+base-urltest-hidden-true: &base-urltest-hidden-true { type: url-test, interval: 600, lazy: true, timeout: 3000, max-failed-times: 2, empty-fallback: REJECT, include-all: true, exclude-type: Direct, tolerance: 100, hidden: true, url: https://www.gstatic.com/generate_204 }
+base-urltest-hidden-false: &base-urltest-hidden-false { type: url-test, interval: 600, lazy: true, timeout: 3000, max-failed-times: 2, empty-fallback: REJECT, include-all: true, exclude-type: Direct, tolerance: 100, hidden: false, url: https://www.gstatic.com/generate_204 }
 base-loadbalance: &base-loadbalance { type: load-balance, interval: 600, lazy: true, timeout: 3000, max-failed-times: 2, empty-fallback: REJECT, include-all: true, exclude-type: Direct, strategy: consistent-hashing, hidden: true, url: https://www.gstatic.com/generate_204 }
 # masque 特殊延迟
-base-masque-urltest-hidden-true: &base-masque-urltest-hidden-true { type: url-test, interval: 600, lazy: true, timeout: 5000, max-failed-times: 2, empty-fallback: REJECT, include-all: true, exclude-type: Direct, tolerance: 200, hidden: true, url: https://www.gstatic.com/generate_204 }
+base-masque-urltest-hidden-true: &base-masque-urltest-hidden-true { type: url-test, interval: 600, lazy: true, timeout: 5000, max-failed-times: 2, empty-fallback: REJECT, include-all: true, exclude-type: Direct, tolerance: 100, hidden: true, url: https://www.gstatic.com/generate_204 }
 base-masque-loadbalance: &base-masque-loadbalance { type: load-balance, interval: 600, lazy: true, timeout: 5000, max-failed-times: 2, empty-fallback: REJECT, include-all: true, exclude-type: Direct, strategy: consistent-hashing, hidden: true, url: https://www.gstatic.com/generate_204 }
 # 规则集锚点
 base-ruleset-dn: &base-ruleset-dn { type: http, behavior: domain, proxy: DIRECT, format: mrs, interval: 86400 }
