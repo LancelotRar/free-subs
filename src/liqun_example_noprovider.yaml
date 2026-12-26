@@ -41,7 +41,7 @@ tproxy-port: 7894
 allow-lan: true
 skip-auth-prefixes: ['127.0.0.0/8', '192.168.0.0/16']
 log-level: info
-external-controller: 0.0.0.0:9090
+external-controller: '0.0.0.0:9090'
 bind-address: '*'
 ipv6: true
 tcp-concurrent: true
@@ -70,8 +70,8 @@ dns:
   use-hosts: true
   respect-rules: false
   enhanced-mode: fake-ip
-  fake-ip-range: 198.18.0.1/15
-  fake-ip-range6: 2001:2::1/48
+  fake-ip-range: '198.18.0.1/15'
+  fake-ip-range6: '2001:2::1/48'
   fake-ip-filter:  ['*', 'rule-set:private', 'rule-set:fakeip-filter','rule-set:cn']
   default-nameserver: ['223.5.5.5', '119.29.29.29']
   proxy-server-nameserver: ['https://dns.alidns.com/dns-query#DIRECT', 'https://doh.pub/dns-query#DIRECT']
