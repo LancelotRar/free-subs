@@ -13,8 +13,8 @@ base-filter-vpngate: &base-filter-vpngate { filter: '(?i)(VPNGATE)', icon: https
 base-filter-masque: &base-filter-masque { filter: '(?i)(MASQUE)', exclude-filter: '(?i)(VPNGATE)', icon: https://cdn.jsdmirror.com/gh/LancelotRar/nice-icons@main/icon/svg/common/Proxy.svg }
 base-filter-other: &base-filter-other { exclude-filter: '(?i)(港|🇭🇰|(?<![A-Za-z])HK(?![A-Za-z])|Hong|HKG|坡|狮城|🇸🇬|(?<![A-Za-z])SG(?![A-Za-z])|Singapore|SGP|日|🇯🇵|东京|大阪|京都|Tokyo|Osaka|Kyoto|(?<![A-Za-z])JP(?![A-Za-z])|Japan|JPN|韩|🇰🇷|韓|首尔|南朝鲜|Seoul|Busan|(?<![A-Za-z])KR(?![A-Za-z])|KOR|Korea|美|🇺🇸|纽约|洛杉矶|旧金山|芝加哥|休斯顿|迈阿密|西雅图|波士顿|华盛顿|拉斯维加斯|圣何塞|New York|Los Angeles|San Francisco|Chicago|Houston|Miami|Seattle|Boston|Washington|Las Vegas|(?<![A-Za-z])US(?![A-Za-z])|(?<![A-Za-z])USA(?![A-Za-z])|America|United States|台|🇹🇼|高雄|Kaohsiung|(?<![A-Za-z])TW(?![A-Za-z])|TWN|tai|TPE|优选|马来西亚|🇲🇾|(?<![A-Za-z])MY(?![A-Za-z])|Malaysia|MYS|德国|🇩🇪|法兰克福|Frankfurt|Berlin|(?<![A-Za-z])DE(?![A-Za-z])|Germany|GER|澳大利亚|澳洲|🇦🇺|悉尼|墨尔本|Sydney|Melbourne|(?<![A-Za-z])AU(?![A-Za-z])|Australia|AUS|VPNGATE|MASQUE)', icon: https://cdn.jsdmirror.com/gh/LancelotRar/nice-icons@main/icon/svg/common/WorldMap.svg }
 # 默认策略锚点
-urltest-first: &urltest-first { type: select, proxies: [自动选择, 直连策略, 手动选择, MASQUE节点, VPNGATE节点, 优选域名, 美国, 新加坡, 香港, 日本, 韩国, 马来西亚, 德国, 澳大利亚, 台湾省, 其他节点, '🏅利群公益🏅TG:@liqunchannel'] }
-direct-first: &direct-first { type: select, proxies: [直连策略, 自动选择, 手动选择, MASQUE节点, VPNGATE节点, 优选域名, 美国, 新加坡, 香港, 日本, 韩国, 马来西亚, 德国, 澳大利亚, 台湾省, 其他节点, '🏅利群公益🏅TG:@liqunchannel'] }
+urltest-first: &urltest-first { type: select, proxies: [自动选择, 直连策略, 手动选择, MASQUE节点, VPNGATE节点, 优选域名, 美国, 新加坡, 香港, 日本, 韩国, 马来西亚, 德国, 澳大利亚, 台湾省, 其他节点] }
+direct-first: &direct-first { type: select, proxies: [直连策略, 自动选择, 手动选择, MASQUE节点, VPNGATE节点, 优选域名, 美国, 新加坡, 香港, 日本, 韩国, 马来西亚, 德国, 澳大利亚, 台湾省, 其他节点] }
 # 前置代理锚点
 base-dial-icon: &base-dial-icon { icon: https://cdn.jsdmirror.com/gh/LancelotRar/nice-icons@main/icon/svg/common/AbemaTV.svg }
 base-dial-filter: &base-dial-filter { exclude-filter: '(?i)(VPNGATE)', <<: *base-dial-icon }
@@ -254,8 +254,6 @@ rules:
   - MATCH,规则之外
 
 proxies:
-  - name: '🏅利群公益🏅TG:@liqunchannel'
-    type: direct
   - name: '直连|双栈'
     type: direct
   - name: '直连|IPv4优先'
