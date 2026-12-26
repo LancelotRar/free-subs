@@ -20,7 +20,7 @@ base-dial-icon: &base-dial-icon { icon: https://cdn.jsdmirror.com/gh/LancelotRar
 base-dial-filter: &base-dial-filter { exclude-filter: '(?i)(VPNGATE)', <<: *base-dial-icon }
 # 基础策略锚点
 base-select: &base-select { type: select, empty-fallback: REJECT, include-all: true, exclude-type: Direct, hidden: false, url: https://www.gstatic.com/generate_204 }
-base-urltest-hidden-true: &base-urltest-hidden-true { type: url-test, interval: 600, lazy: true, timeout: 3000, max-failed-times: 2, empty-fallback: REJECT, include-all: true, exclude-type: Direct, tolerance: 100, hidden: true, url: https://www.gstatic.com/generate_204 }
+base-urltest: &base-urltest { type: url-test, interval: 600, lazy: true, timeout: 3000, max-failed-times: 2, empty-fallback: REJECT, include-all: true, exclude-type: Direct, tolerance: 100, hidden: true, url: https://www.gstatic.com/generate_204 }
 base-loadbalance: &base-loadbalance { type: load-balance, interval: 600, lazy: true, timeout: 3000, max-failed-times: 2, empty-fallback: REJECT, include-all: true, exclude-type: Direct, strategy: consistent-hashing, hidden: true, url: https://www.gstatic.com/generate_204 }
 # 规则集锚点
 base-ruleset-dn: &base-ruleset-dn { type: http, behavior: domain, proxy: DIRECT, format: mrs, interval: 86400 }
@@ -101,7 +101,7 @@ proxy-groups:
   - { name: 打包代理, <<: *urltest-first, icon: https://cdn.jsdmirror.com/gh/LancelotRar/nice-icons@main/icon/svg/common/Rocket.svg }
   - { name: 打包直连, <<: *direct-first, icon: https://cdn.jsdmirror.com/gh/LancelotRar/nice-icons@main/icon/svg/common/Domestic.svg }
   - { name: 规则之外, <<: *urltest-first, icon: https://cdn.jsdmirror.com/gh/LancelotRar/nice-icons@main/icon/svg/common/Drill.svg }
-  - { name: 自动选择, <<: *base-urltest-hidden-true, hidden: false, exclude-filter: '(?i)(VPNGATE)', icon: https://cdn.jsdmirror.com/gh/LancelotRar/nice-icons@main/icon/svg/common/LinkCube.svg }
+  - { name: 自动选择, <<: *base-urltest, hidden: false, exclude-filter: '(?i)(VPNGATE)', icon: https://cdn.jsdmirror.com/gh/LancelotRar/nice-icons@main/icon/svg/common/LinkCube.svg }
   - { name: 手动选择, <<: *base-select, icon: https://cdn.jsdmirror.com/gh/LancelotRar/nice-icons@main/icon/svg/common/Clubhouse.svg }
   - { name: 直连策略, type: select, hidden: false, url: https://connectivitycheck.platform.hicloud.com/generate_204, proxies: [直连|双栈, 直连|IPv4优先, 直连|IPv6优先, 直连|仅IPv4], icon: https://cdn.jsdmirror.com/gh/LancelotRar/nice-icons@main/icon/svg/common/Direct.svg }
 
@@ -128,20 +128,20 @@ proxy-groups:
   - { name: 台湾省, <<: [*base-filter-tw, *base-select], proxies: [台湾省-自动, 台湾省-均衡] }
   - { name: 其他节点, <<: [*base-filter-other, *base-select], proxies: [其他节点-自动, 其他节点-均衡] }
 
-  - { name: 前置代理-自动, <<: [*base-urltest-hidden-true, *base-dial-filter] }
-  - { name: MASQUE节点-自动, <<: [*base-urltest-hidden-true, *base-filter-masque], timeout: 5000 }
-  - { name: VPNGATE节点-自动, <<: [*base-urltest-hidden-true, *base-filter-vpngate] }
-  - { name: 优选域名-自动, <<: [*base-urltest-hidden-true, *base-filter-yxym] }
-  - { name: 美国-自动, <<: [*base-urltest-hidden-true, *base-filter-us] }
-  - { name: 新加坡-自动, <<: [*base-urltest-hidden-true, *base-filter-sg] }
-  - { name: 香港-自动, <<: [*base-urltest-hidden-true, *base-filter-hk] }
-  - { name: 日本-自动, <<: [*base-urltest-hidden-true, *base-filter-jp] }
-  - { name: 韩国-自动, <<: [*base-urltest-hidden-true, *base-filter-kr] }
-  - { name: 马来西亚-自动, <<: [*base-urltest-hidden-true, *base-filter-my] }
-  - { name: 德国-自动, <<: [*base-urltest-hidden-true, *base-filter-de] }
-  - { name: 澳大利亚-自动, <<: [*base-urltest-hidden-true, *base-filter-au] }
-  - { name: 台湾省-自动, <<: [*base-urltest-hidden-true, *base-filter-tw] }
-  - { name: 其他节点-自动, <<: [*base-urltest-hidden-true, *base-filter-other] }
+  - { name: 前置代理-自动, <<: [*base-urltest, *base-dial-filter] }
+  - { name: MASQUE节点-自动, <<: [*base-urltest, *base-filter-masque], timeout: 5000 }
+  - { name: VPNGATE节点-自动, <<: [*base-urltest, *base-filter-vpngate] }
+  - { name: 优选域名-自动, <<: [*base-urltest, *base-filter-yxym] }
+  - { name: 美国-自动, <<: [*base-urltest, *base-filter-us] }
+  - { name: 新加坡-自动, <<: [*base-urltest, *base-filter-sg] }
+  - { name: 香港-自动, <<: [*base-urltest, *base-filter-hk] }
+  - { name: 日本-自动, <<: [*base-urltest, *base-filter-jp] }
+  - { name: 韩国-自动, <<: [*base-urltest, *base-filter-kr] }
+  - { name: 马来西亚-自动, <<: [*base-urltest, *base-filter-my] }
+  - { name: 德国-自动, <<: [*base-urltest, *base-filter-de] }
+  - { name: 澳大利亚-自动, <<: [*base-urltest, *base-filter-au] }
+  - { name: 台湾省-自动, <<: [*base-urltest, *base-filter-tw] }
+  - { name: 其他节点-自动, <<: [*base-urltest, *base-filter-other] }
 
   - { name: MASQUE节点-均衡, <<: [*base-loadbalance, *base-filter-masque], timeout: 5000 }
   - { name: VPNGATE节点-均衡, <<: [*base-loadbalance, *base-filter-vpngate] }
