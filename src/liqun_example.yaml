@@ -1,24 +1,24 @@
 # 机场设置锚点
 base-provider: &base-provider { type: http, interval: 3600, proxy: DIRECT, header: { User-Agent: ['clash.meta', 'clash-verge', 'mihomo'] }, health-check: { enable: true, interval: 600, lazy: true, url: https://www.gstatic.com/generate_204 } }
 # 过滤器锚点
-base-filter-hk: &base-filter-hk { filter: '(?i)(港|🇭🇰|(?<![A-Za-z])HK(?![A-Za-z])|Hong|HKG)', exclude-filter: '(?i)(VPNGATE)', icon: https://cdn.jsdmirror.com/gh/LancelotRar/nice-icons@main/icon/svg/flag/Hong_Kong.svg }
-base-filter-sg: &base-filter-sg { filter: '(?i)(坡|狮城|🇸🇬|(?<![A-Za-z])SG(?![A-Za-z])|Singapore|SGP)', exclude-filter: '(?i)(VPNGATE)', icon: https://cdn.jsdmirror.com/gh/LancelotRar/nice-icons@main/icon/svg/flag/Singapore.svg }
-base-filter-jp: &base-filter-jp { filter: '(?i)(日|🇯🇵|东京|大阪|京都|Tokyo|Osaka|Kyoto|(?<![A-Za-z])JP(?![A-Za-z])|Japan|JPN)', exclude-filter: '(?i)(VPNGATE)', icon: https://cdn.jsdmirror.com/gh/LancelotRar/nice-icons@main/icon/svg/flag/Japan.svg }
-base-filter-kr: &base-filter-kr { filter: '(?i)(韩|🇰🇷|韓|首尔|南朝鲜|Seoul|Busan|(?<![A-Za-z])KR(?![A-Za-z])|KOR|Korea)', exclude-filter: '(?i)(VPNGATE)', icon: https://cdn.jsdmirror.com/gh/LancelotRar/nice-icons@main/icon/svg/flag/South_Korea.svg }
-base-filter-us: &base-filter-us { filter: '(?i)(美|🇺🇸|纽约|洛杉矶|旧金山|芝加哥|休斯顿|迈阿密|西雅图|波士顿|华盛顿|拉斯维加斯|圣何塞|New York|Los Angeles|San Francisco|Chicago|Houston|Miami|Seattle|Boston|Washington|Las Vegas|(?<![A-Za-z])US(?![A-Za-z])|(?<![A-Za-z])USA(?![A-Za-z])|America|United States)', exclude-filter: '(?i)(VPNGATE)', icon: https://cdn.jsdmirror.com/gh/LancelotRar/nice-icons@main/icon/svg/flag/United_States.svg }
-base-filter-tw: &base-filter-tw { filter: '(?i)(台|🇹🇼|高雄|Kaohsiung|(?<![A-Za-z])TW(?![A-Za-z])|TWN|tai|TPE)', exclude-filter: '(?i)(VPNGATE)', icon: https://cdn.jsdmirror.com/gh/LancelotRar/nice-icons@main/icon/svg/flag/China_Taiwan.svg }
-base-filter-my: &base-filter-my { filter: '(?i)(马来西亚|🇲🇾|(?<![A-Za-z])MY(?![A-Za-z])|Malaysia|MYS)', exclude-filter: '(?i)(VPNGATE)', icon: https://cdn.jsdmirror.com/gh/LancelotRar/nice-icons@main/icon/svg/flag/Malaysia.svg }
-base-filter-de: &base-filter-de { filter: '(?i)(德国|🇩🇪|法兰克福|Frankfurt|Berlin|(?<![A-Za-z])DE(?![A-Za-z])|Germany|GER)', exclude-filter: '(?i)(VPNGATE)', icon: https://cdn.jsdmirror.com/gh/LancelotRar/nice-icons@main/icon/svg/flag/Germany.svg }
-base-filter-au: &base-filter-au { filter: '(?i)(澳大利亚|澳洲|🇦🇺|悉尼|墨尔本|Sydney|Melbourne|(?<![A-Za-z])AU(?![A-Za-z])|Australia|AUS)', exclude-filter: '(?i)(VPNGATE)', icon: https://cdn.jsdmirror.com/gh/LancelotRar/nice-icons@main/icon/svg/flag/Australia.svg }
-base-filter-yxym: &base-filter-yxym { filter: '(?i)(优选)', exclude-filter: '(?i)(VPNGATE)', icon: https://cdn.jsdmirror.com/gh/LancelotRar/nice-icons@main/icon/svg/common/Star.svg }
-base-filter-vpngate: &base-filter-vpngate { filter: '(?i)(VPNGATE)', icon: https://cdn.jsdmirror.com/gh/LancelotRar/nice-icons@main/icon/svg/common/OpenVPN.svg }
-base-filter-masque: &base-filter-masque { filter: '(?i)(MASQUE)', exclude-filter: '(?i)(VPNGATE)', icon: https://cdn.jsdmirror.com/gh/LancelotRar/nice-icons@main/icon/svg/common/Proxy.svg }
-base-filter-other: &base-filter-other { exclude-filter: '(?i)(港|🇭🇰|(?<![A-Za-z])HK(?![A-Za-z])|Hong|HKG|坡|狮城|🇸🇬|(?<![A-Za-z])SG(?![A-Za-z])|Singapore|SGP|日|🇯🇵|东京|大阪|京都|Tokyo|Osaka|Kyoto|(?<![A-Za-z])JP(?![A-Za-z])|Japan|JPN|韩|🇰🇷|韓|首尔|南朝鲜|Seoul|Busan|(?<![A-Za-z])KR(?![A-Za-z])|KOR|Korea|美|🇺🇸|纽约|洛杉矶|旧金山|芝加哥|休斯顿|迈阿密|西雅图|波士顿|华盛顿|拉斯维加斯|圣何塞|New York|Los Angeles|San Francisco|Chicago|Houston|Miami|Seattle|Boston|Washington|Las Vegas|(?<![A-Za-z])US(?![A-Za-z])|(?<![A-Za-z])USA(?![A-Za-z])|America|United States|台|🇹🇼|高雄|Kaohsiung|(?<![A-Za-z])TW(?![A-Za-z])|TWN|tai|TPE|优选|马来西亚|🇲🇾|(?<![A-Za-z])MY(?![A-Za-z])|Malaysia|MYS|德国|🇩🇪|法兰克福|Frankfurt|Berlin|(?<![A-Za-z])DE(?![A-Za-z])|Germany|GER|澳大利亚|澳洲|🇦🇺|悉尼|墨尔本|Sydney|Melbourne|(?<![A-Za-z])AU(?![A-Za-z])|Australia|AUS|VPNGATE|MASQUE)', icon: https://cdn.jsdmirror.com/gh/LancelotRar/nice-icons@main/icon/svg/common/WorldMap.svg }
+base-filter-hk: &base-filter-hk { filter: '(?i)(港|🇭🇰|(?<![A-Za-z])HK(?![A-Za-z])|Hong|HKG)', exclude-filter: '(?i)(VPNGATE)', icon: https://fastly.jsdelivr.net/gh/LancelotRar/nice-icons@main/icon/svg/flag/Hong_Kong.svg }
+base-filter-sg: &base-filter-sg { filter: '(?i)(坡|狮城|🇸🇬|(?<![A-Za-z])SG(?![A-Za-z])|Singapore|SGP)', exclude-filter: '(?i)(VPNGATE)', icon: https://fastly.jsdelivr.net/gh/LancelotRar/nice-icons@main/icon/svg/flag/Singapore.svg }
+base-filter-jp: &base-filter-jp { filter: '(?i)(日|🇯🇵|东京|大阪|京都|Tokyo|Osaka|Kyoto|(?<![A-Za-z])JP(?![A-Za-z])|Japan|JPN)', exclude-filter: '(?i)(VPNGATE)', icon: https://fastly.jsdelivr.net/gh/LancelotRar/nice-icons@main/icon/svg/flag/Japan.svg }
+base-filter-kr: &base-filter-kr { filter: '(?i)(韩|🇰🇷|韓|首尔|南朝鲜|Seoul|Busan|(?<![A-Za-z])KR(?![A-Za-z])|KOR|Korea)', exclude-filter: '(?i)(VPNGATE)', icon: https://fastly.jsdelivr.net/gh/LancelotRar/nice-icons@main/icon/svg/flag/South_Korea.svg }
+base-filter-us: &base-filter-us { filter: '(?i)(美|🇺🇸|纽约|洛杉矶|旧金山|芝加哥|休斯顿|迈阿密|西雅图|波士顿|华盛顿|拉斯维加斯|圣何塞|New York|Los Angeles|San Francisco|Chicago|Houston|Miami|Seattle|Boston|Washington|Las Vegas|(?<![A-Za-z])US(?![A-Za-z])|(?<![A-Za-z])USA(?![A-Za-z])|America|United States)', exclude-filter: '(?i)(VPNGATE)', icon: https://fastly.jsdelivr.net/gh/LancelotRar/nice-icons@main/icon/svg/flag/United_States.svg }
+base-filter-tw: &base-filter-tw { filter: '(?i)(台|🇹🇼|高雄|Kaohsiung|(?<![A-Za-z])TW(?![A-Za-z])|TWN|tai|TPE)', exclude-filter: '(?i)(VPNGATE)', icon: https://fastly.jsdelivr.net/gh/LancelotRar/nice-icons@main/icon/svg/flag/China_Taiwan.svg }
+base-filter-my: &base-filter-my { filter: '(?i)(马来西亚|🇲🇾|(?<![A-Za-z])MY(?![A-Za-z])|Malaysia|MYS)', exclude-filter: '(?i)(VPNGATE)', icon: https://fastly.jsdelivr.net/gh/LancelotRar/nice-icons@main/icon/svg/flag/Malaysia.svg }
+base-filter-de: &base-filter-de { filter: '(?i)(德国|🇩🇪|法兰克福|Frankfurt|Berlin|(?<![A-Za-z])DE(?![A-Za-z])|Germany|GER)', exclude-filter: '(?i)(VPNGATE)', icon: https://fastly.jsdelivr.net/gh/LancelotRar/nice-icons@main/icon/svg/flag/Germany.svg }
+base-filter-au: &base-filter-au { filter: '(?i)(澳大利亚|澳洲|🇦🇺|悉尼|墨尔本|Sydney|Melbourne|(?<![A-Za-z])AU(?![A-Za-z])|Australia|AUS)', exclude-filter: '(?i)(VPNGATE)', icon: https://fastly.jsdelivr.net/gh/LancelotRar/nice-icons@main/icon/svg/flag/Australia.svg }
+base-filter-yxym: &base-filter-yxym { filter: '(?i)(优选)', exclude-filter: '(?i)(VPNGATE)', icon: https://fastly.jsdelivr.net/gh/LancelotRar/nice-icons@main/icon/svg/common/Star.svg }
+base-filter-vpngate: &base-filter-vpngate { filter: '(?i)(VPNGATE)', icon: https://fastly.jsdelivr.net/gh/LancelotRar/nice-icons@main/icon/svg/common/OpenVPN.svg }
+base-filter-masque: &base-filter-masque { filter: '(?i)(MASQUE)', exclude-filter: '(?i)(VPNGATE)', icon: https://fastly.jsdelivr.net/gh/LancelotRar/nice-icons@main/icon/svg/common/Proxy.svg }
+base-filter-other: &base-filter-other { exclude-filter: '(?i)(港|🇭🇰|(?<![A-Za-z])HK(?![A-Za-z])|Hong|HKG|坡|狮城|🇸🇬|(?<![A-Za-z])SG(?![A-Za-z])|Singapore|SGP|日|🇯🇵|东京|大阪|京都|Tokyo|Osaka|Kyoto|(?<![A-Za-z])JP(?![A-Za-z])|Japan|JPN|韩|🇰🇷|韓|首尔|南朝鲜|Seoul|Busan|(?<![A-Za-z])KR(?![A-Za-z])|KOR|Korea|美|🇺🇸|纽约|洛杉矶|旧金山|芝加哥|休斯顿|迈阿密|西雅图|波士顿|华盛顿|拉斯维加斯|圣何塞|New York|Los Angeles|San Francisco|Chicago|Houston|Miami|Seattle|Boston|Washington|Las Vegas|(?<![A-Za-z])US(?![A-Za-z])|(?<![A-Za-z])USA(?![A-Za-z])|America|United States|台|🇹🇼|高雄|Kaohsiung|(?<![A-Za-z])TW(?![A-Za-z])|TWN|tai|TPE|优选|马来西亚|🇲🇾|(?<![A-Za-z])MY(?![A-Za-z])|Malaysia|MYS|德国|🇩🇪|法兰克福|Frankfurt|Berlin|(?<![A-Za-z])DE(?![A-Za-z])|Germany|GER|澳大利亚|澳洲|🇦🇺|悉尼|墨尔本|Sydney|Melbourne|(?<![A-Za-z])AU(?![A-Za-z])|Australia|AUS|VPNGATE|MASQUE)', icon: https://fastly.jsdelivr.net/gh/LancelotRar/nice-icons@main/icon/svg/common/WorldMap.svg }
 # 默认策略锚点
 urltest-first: &urltest-first { type: select, proxies: [自动选择, 直连策略, 手动选择, MASQUE节点, VPNGATE节点, 优选域名, 美国, 新加坡, 香港, 日本, 韩国, 马来西亚, 德国, 澳大利亚, 台湾省, 其他节点] }
 direct-first: &direct-first { type: select, proxies: [直连策略, 自动选择, 手动选择, MASQUE节点, VPNGATE节点, 优选域名, 美国, 新加坡, 香港, 日本, 韩国, 马来西亚, 德国, 澳大利亚, 台湾省, 其他节点] }
 # 前置代理锚点
-base-dial-icon: &base-dial-icon { icon: https://cdn.jsdmirror.com/gh/LancelotRar/nice-icons@main/icon/svg/common/AbemaTV.svg }
+base-dial-icon: &base-dial-icon { icon: https://fastly.jsdelivr.net/gh/LancelotRar/nice-icons@main/icon/svg/common/AbemaTV.svg }
 base-dial-filter: &base-dial-filter { exclude-filter: '(?i)(VPNGATE)', <<: *base-dial-icon }
 # 基础策略锚点
 base-select: &base-select { type: select, empty-fallback: REJECT, include-all: true, exclude-type: Direct, hidden: false, url: https://www.gstatic.com/generate_204 }
@@ -100,20 +100,20 @@ ntp:
   interval: 60
 
 proxy-groups:
-  - { name: 打包代理, <<: *urltest-first, icon: https://cdn.jsdmirror.com/gh/LancelotRar/nice-icons@main/icon/svg/common/Rocket.svg }
-  - { name: 打包直连, <<: *direct-first, icon: https://cdn.jsdmirror.com/gh/LancelotRar/nice-icons@main/icon/svg/common/Domestic.svg }
-  - { name: 规则之外, <<: *urltest-first, icon: https://cdn.jsdmirror.com/gh/LancelotRar/nice-icons@main/icon/svg/common/Drill.svg }
-  - { name: 自动选择, <<: *base-urltest, hidden: false, exclude-filter: '(?i)(VPNGATE)', icon: https://cdn.jsdmirror.com/gh/LancelotRar/nice-icons@main/icon/svg/common/LinkCube.svg }
-  - { name: 手动选择, <<: *base-select, icon: https://cdn.jsdmirror.com/gh/LancelotRar/nice-icons@main/icon/svg/common/Clubhouse.svg }
-  - { name: 直连策略, type: select, hidden: false, url: https://connectivitycheck.platform.hicloud.com/generate_204, proxies: [直连|双栈, 直连|IPv4优先, 直连|IPv6优先, 直连|仅IPv4], icon: https://cdn.jsdmirror.com/gh/LancelotRar/nice-icons@main/icon/svg/common/Direct.svg }
+  - { name: 打包代理, <<: *urltest-first, icon: https://fastly.jsdelivr.net/gh/LancelotRar/nice-icons@main/icon/svg/common/Rocket.svg }
+  - { name: 打包直连, <<: *direct-first, icon: https://fastly.jsdelivr.net/gh/LancelotRar/nice-icons@main/icon/svg/common/Domestic.svg }
+  - { name: 规则之外, <<: *urltest-first, icon: https://fastly.jsdelivr.net/gh/LancelotRar/nice-icons@main/icon/svg/common/Drill.svg }
+  - { name: 自动选择, <<: *base-urltest, hidden: false, exclude-filter: '(?i)(VPNGATE)', icon: https://fastly.jsdelivr.net/gh/LancelotRar/nice-icons@main/icon/svg/common/LinkCube.svg }
+  - { name: 手动选择, <<: *base-select, icon: https://fastly.jsdelivr.net/gh/LancelotRar/nice-icons@main/icon/svg/common/Clubhouse.svg }
+  - { name: 直连策略, type: select, hidden: false, url: https://connectivitycheck.platform.hicloud.com/generate_204, proxies: [直连|双栈, 直连|IPv4优先, 直连|IPv6优先, 直连|仅IPv4], icon: https://fastly.jsdelivr.net/gh/LancelotRar/nice-icons@main/icon/svg/common/Direct.svg }
 
-  - { name: Cloudflare, <<: *direct-first, icon: https://cdn.jsdmirror.com/gh/LancelotRar/nice-icons@main/icon/svg/common/Cloudflare.svg }
-  - { name: Telegram, <<: *urltest-first, icon: https://cdn.jsdmirror.com/gh/LancelotRar/nice-icons@main/icon/svg/common/Telegram.svg }
-  - { name: Google, <<: *urltest-first, icon: https://cdn.jsdmirror.com/gh/LancelotRar/nice-icons@main/icon/svg/common/Google.svg }
-  - { name: Youtube, <<: *urltest-first, icon: https://cdn.jsdmirror.com/gh/LancelotRar/nice-icons@main/icon/svg/common/YouTube.svg }
-  - { name: AI, <<: *urltest-first, icon: https://cdn.jsdmirror.com/gh/LancelotRar/nice-icons@main/icon/svg/common/AI.svg }
-  - { name: Opencode, <<: *direct-first, icon: https://cdn.jsdmirror.com/gh/LancelotRar/nice-icons@main/icon/svg/common/OpenCode.svg }
-  - { name: 影视app, <<: *direct-first, icon: https://cdn.jsdmirror.com/gh/LancelotRar/nice-icons@main/icon/svg/common/Streaming.svg }
+  - { name: Cloudflare, <<: *direct-first, icon: https://fastly.jsdelivr.net/gh/LancelotRar/nice-icons@main/icon/svg/common/Cloudflare.svg }
+  - { name: Telegram, <<: *urltest-first, icon: https://fastly.jsdelivr.net/gh/LancelotRar/nice-icons@main/icon/svg/common/Telegram.svg }
+  - { name: Google, <<: *urltest-first, icon: https://fastly.jsdelivr.net/gh/LancelotRar/nice-icons@main/icon/svg/common/Google.svg }
+  - { name: Youtube, <<: *urltest-first, icon: https://fastly.jsdelivr.net/gh/LancelotRar/nice-icons@main/icon/svg/common/YouTube.svg }
+  - { name: AI, <<: *urltest-first, icon: https://fastly.jsdelivr.net/gh/LancelotRar/nice-icons@main/icon/svg/common/AI.svg }
+  - { name: Opencode, <<: *direct-first, icon: https://fastly.jsdelivr.net/gh/LancelotRar/nice-icons@main/icon/svg/common/OpenCode.svg }
+  - { name: 影视app, <<: *direct-first, icon: https://fastly.jsdelivr.net/gh/LancelotRar/nice-icons@main/icon/svg/common/Streaming.svg }
   - { name: 前置代理, <<: *base-dial-icon, type: select, proxies: [前置代理-自动, 优选域名, MASQUE节点, 美国, 新加坡, 香港, 日本, 韩国, 台湾省, 马来西亚, 德国, 澳大利亚, 其他节点] }
 
   - { name: MASQUE节点, <<: [*base-filter-masque, *base-select], proxies: [MASQUE节点-自动, MASQUE节点-均衡] }
@@ -161,40 +161,40 @@ proxy-groups:
 
 rule-providers:
 # domain-set
-  cn: { <<: *base-ruleset-dn, url: https://cdn.jsdmirror.com/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/cn.mrs }
-  geolocation-!cn: { <<: *base-ruleset-dn, url: https://cdn.jsdmirror.com/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/geolocation-!cn.mrs }
-  games-cn: { <<: *base-ruleset-dn, url: https://cdn.jsdmirror.com/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-games@cn.mrs }
-  private: { <<: *base-ruleset-dn, url: https://cdn.jsdmirror.com/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/private.mrs }
-  fakeip-filter: { <<: *base-ruleset-dn, url: https://cdn.jsdmirror.com/gh/wwqgtxx/clash-rules@release/fakeip-filter.mrs }
-  google: { <<: *base-ruleset-dn, url: https://cdn.jsdmirror.com/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/google.mrs }
-  cloudflare: { <<: *base-ruleset-dn, url: https://cdn.jsdmirror.com/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/cloudflare.mrs }
-  youtube: { <<: *base-ruleset-dn, url: https://cdn.jsdmirror.com/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/youtube.mrs }
-  docker: { <<: *base-ruleset-dn, url: https://cdn.jsdmirror.com/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/docker.mrs }
-  googlefcm: { <<: *base-ruleset-dn, url: https://cdn.jsdmirror.com/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/googlefcm.mrs }
-  ai: { <<: *base-ruleset-dn, url: https://cdn.jsdmirror.com/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-ai-!cn.mrs }
-  steam: { <<: *base-ruleset-dn, url: https://cdn.jsdmirror.com/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/steam.mrs }
-  apple: { <<: *base-ruleset-dn, url: https://cdn.jsdmirror.com/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/apple.mrs }
-  apple-cn: { <<: *base-ruleset-dn, url: https://cdn.jsdmirror.com/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/apple@cn.mrs }
-  github: { <<: *base-ruleset-dn, url: https://cdn.jsdmirror.com/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/github.mrs }
-  spotify: { <<: *base-ruleset-dn, url: https://cdn.jsdmirror.com/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/spotify.mrs }
-  tiktok: { <<: *base-ruleset-dn, url: https://cdn.jsdmirror.com/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/tiktok.mrs }
-  twitter: { <<: *base-ruleset-dn, url: https://cdn.jsdmirror.com/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/twitter.mrs }
-  netflix: { <<: *base-ruleset-dn, url: https://cdn.jsdmirror.com/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/netflix.mrs }
-  microsoft: { <<: *base-ruleset-dn, url: https://cdn.jsdmirror.com/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/microsoft.mrs }
-  npmjs: { <<: *base-ruleset-dn, url: https://cdn.jsdmirror.com/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/npmjs.mrs }
-  microsoft-cn: { <<: *base-ruleset-dn, url: https://cdn.jsdmirror.com/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/microsoft@cn.mrs }
-  nvidia-cn: { <<: *base-ruleset-dn, url: https://cdn.jsdmirror.com/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/nvidia@cn.mrs }
-  telegram: { <<: *base-ruleset-dn, url: https://cdn.jsdmirror.com/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/telegram.mrs }
-  tailscale: { <<: *base-ruleset-dn, url: https://cdn.jsdmirror.com/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/tailscale.mrs }
-  ip-detect: { <<: *base-ruleset-dn, url: https://cdn.jsdmirror.com/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-ip-geo-detect.mrs }
-  nodejs: { <<: *base-ruleset-dn, url: https://cdn.jsdmirror.com/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/nodejs.mrs }
-  codeberg: { <<: *base-ruleset-dn, url: https://cdn.jsdmirror.com/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/codeberg.mrs }
+  cn: { <<: *base-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/cn.mrs }
+  geolocation-!cn: { <<: *base-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/geolocation-!cn.mrs }
+  games-cn: { <<: *base-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-games@cn.mrs }
+  private: { <<: *base-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/private.mrs }
+  fakeip-filter: { <<: *base-ruleset-dn, url: https://fastly.jsdelivr.net/gh/wwqgtxx/clash-rules@release/fakeip-filter.mrs }
+  google: { <<: *base-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/google.mrs }
+  cloudflare: { <<: *base-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/cloudflare.mrs }
+  youtube: { <<: *base-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/youtube.mrs }
+  docker: { <<: *base-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/docker.mrs }
+  googlefcm: { <<: *base-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/googlefcm.mrs }
+  ai: { <<: *base-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-ai-!cn.mrs }
+  steam: { <<: *base-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/steam.mrs }
+  apple: { <<: *base-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/apple.mrs }
+  apple-cn: { <<: *base-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/apple@cn.mrs }
+  github: { <<: *base-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/github.mrs }
+  spotify: { <<: *base-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/spotify.mrs }
+  tiktok: { <<: *base-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/tiktok.mrs }
+  twitter: { <<: *base-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/twitter.mrs }
+  netflix: { <<: *base-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/netflix.mrs }
+  microsoft: { <<: *base-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/microsoft.mrs }
+  npmjs: { <<: *base-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/npmjs.mrs }
+  microsoft-cn: { <<: *base-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/microsoft@cn.mrs }
+  nvidia-cn: { <<: *base-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/nvidia@cn.mrs }
+  telegram: { <<: *base-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/telegram.mrs }
+  tailscale: { <<: *base-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/tailscale.mrs }
+  ip-detect: { <<: *base-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-ip-geo-detect.mrs }
+  nodejs: { <<: *base-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/nodejs.mrs }
+  codeberg: { <<: *base-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/codeberg.mrs }
 # ip-set
-  telegramip: { <<: *base-ruleset-ip, url: https://cdn.jsdmirror.com/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/telegram.mrs }
-  twitterip: { <<: *base-ruleset-ip, url: https://cdn.jsdmirror.com/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/twitter.mrs }
-  googleip: { <<: *base-ruleset-ip, url: https://cdn.jsdmirror.com/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/google.mrs }
-  privateip: { <<: *base-ruleset-ip, url: https://cdn.jsdmirror.com/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/private.mrs }
-  cnip: { <<: *base-ruleset-ip, url: https://cdn.jsdmirror.com/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/cn.mrs }
+  telegramip: { <<: *base-ruleset-ip, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/telegram.mrs }
+  twitterip: { <<: *base-ruleset-ip, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/twitter.mrs }
+  googleip: { <<: *base-ruleset-ip, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/google.mrs }
+  privateip: { <<: *base-ruleset-ip, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/private.mrs }
+  cnip: { <<: *base-ruleset-ip, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/cn.mrs }
 
 rules:
   - AND,((DST-PORT,7890-7894),(IP-CIDR,127.0.0.0/8,no-resolve)),REJECT
