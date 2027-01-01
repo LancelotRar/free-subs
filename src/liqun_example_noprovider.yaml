@@ -170,18 +170,9 @@ rule-providers:
   google: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/google.mrs }
   cloudflare: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/cloudflare.mrs }
   youtube: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/youtube.mrs }
-  docker: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/docker.mrs }
   googlefcm: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/googlefcm.mrs }
   ai: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-ai-!cn.mrs }
-  steam: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/steam.mrs }
-  apple: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/apple.mrs }
   apple-cn: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/apple@cn.mrs }
-  github: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/github.mrs }
-  spotify: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/spotify.mrs }
-  tiktok: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/tiktok.mrs }
-  twitter: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/twitter.mrs }
-  netflix: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/netflix.mrs }
-  microsoft: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/microsoft.mrs }
   npmjs: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/npmjs.mrs }
   microsoft-cn: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/microsoft@cn.mrs }
   nvidia-cn: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/nvidia@cn.mrs }
@@ -192,7 +183,6 @@ rule-providers:
   codeberg: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/codeberg.mrs }
 # ip-set
   telegramip: { <<: *ok-ruleset-ip, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/telegram.mrs }
-  twitterip: { <<: *ok-ruleset-ip, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/twitter.mrs }
   googleip: { <<: *ok-ruleset-ip, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/google.mrs }
   privateip: { <<: *ok-ruleset-ip, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/private.mrs }
   cnip: { <<: *ok-ruleset-ip, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/cn.mrs }
@@ -240,16 +230,6 @@ rules:
   - PROCESS-NAME,com.koreplay.mobile,影视app
 # 代理组
   - DOMAIN-SUFFIX,telegram.bz,打包代理
-  - RULE-SET,netflix,打包代理
-  - RULE-SET,tiktok,打包代理
-  - RULE-SET,spotify,打包代理
-  - RULE-SET,steam,打包代理
-  - RULE-SET,apple,打包代理
-  - RULE-SET,docker,打包代理
-  - RULE-SET,github,打包代理
-  - RULE-SET,twitter,打包代理
-  - RULE-SET,twitterip,打包代理,no-resolve
-  - RULE-SET,microsoft,打包代理
   - RULE-SET,geolocation-!cn,打包代理
 # 兜底
   - RULE-SET,cn,打包直连
