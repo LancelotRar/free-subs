@@ -224,6 +224,8 @@ rules:
   - RULE-SET,nvidia-cn,打包直连
   - RULE-SET,googlefcm,打包直连
 # 分流组
+  - PROCESS-NAME,com.fongmi.android.tv,影视app
+  - PROCESS-NAME,com.koreplay.mobile,影视app
   - RULE-SET,cloudflare,Cloudflare
   - DOMAIN-SUFFIX,opencode.ai,Opencode
   - DOMAIN-SUFFIX,models.dev,AI
@@ -233,8 +235,6 @@ rules:
   - RULE-SET,ai,AI
   - RULE-SET,telegram,Telegram
   - RULE-SET,telegramip,Telegram,no-resolve
-  - PROCESS-NAME,com.fongmi.android.tv,影视app
-  - PROCESS-NAME,com.koreplay.mobile,影视app
 # 代理组
   - DOMAIN-SUFFIX,telegram.bz,打包代理
   - RULE-SET,github,打包代理
