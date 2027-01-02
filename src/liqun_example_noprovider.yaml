@@ -163,6 +163,7 @@ proxy-groups:
 
 rule-providers:
 # domain-set
+  cn: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/cn.mrs }
   geolocation-!cn: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/geolocation-!cn.mrs }
   geolocation-cn: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/geolocation-cn.mrs }
   games-cn: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/category-games@cn.mrs }
