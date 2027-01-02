@@ -230,7 +230,7 @@ rules:
   - RULE-SET,nvidia-cn,打包直连
   - RULE-SET,googlefcm,打包直连
   - RULE-SET,geolocation-cn,打包直连
-  - RULE-SET,cnip,打包直连
+  - RULE-SET,games-download-cn,打包直连
 # 分流组
   - PROCESS-NAME,com.fongmi.android.tv,影视app
   - PROCESS-NAME,com.koreplay.mobile,影视app
@@ -247,18 +247,19 @@ rules:
   - DOMAIN-SUFFIX,telegram.bz,打包代理
   - RULE-SET,github,打包代理
   - RULE-SET,microsoft,打包代理
-  - RULE-SET,microsoftip,打包代理  
+  - RULE-SET,microsoftip,打包代理,no-resolve
   - RULE-SET,steam,打包代理
-  - RULE-SET,steamip,打包代理  
+  - RULE-SET,steamip,打包代理,no-resolve
   - RULE-SET,apple,打包代理
-  - RULE-SET,appleip,打包代理
+  - RULE-SET,appleip,打包代理,no-resolve
   - RULE-SET,docker,打包代理
   - RULE-SET,twitter,打包代理
   - RULE-SET,twitterip,打包代理,no-resolve
   - RULE-SET,geolocation-!cn,打包代理
 # 兜底
+  - RULE-SET,cnip,打包直连
   - MATCH,规则之外
-# 禁漏网UDP  
+# 禁漏网UDP
   - NETWORK,UDP,REJECT
 
 proxies:
