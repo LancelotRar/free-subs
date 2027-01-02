@@ -42,8 +42,8 @@ bind-address: '*'
 ipv6: true
 tcp-concurrent: true
 unified-delay: true
-find-process-mode: always
-keep-alive-interval: 15
+find-process-mode: strict
+keep-alive-interval: 30
 keep-alive-idle: 60
 
 tun:
@@ -79,10 +79,6 @@ dns:
     '*': system
     'rule-set:private': system
     'rule-set:cn': ['https://dns.alidns.com/dns-query#DIRECT', 'https://doh.pub/dns-query#DIRECT']
-  fallback: ['https://dns.alidns.com/dns-query#DIRECT', 'https://doh.pub/dns-query#DIRECT']
-  fallback-lazy-query: true
-  fallback-filter:
-    geoip: false
 
 hosts:
   'dns.alidns.com': ['223.5.5.5', '223.6.6.6']
@@ -162,37 +158,37 @@ proxy-groups:
 
 rule-providers:
 # domain-set
-  cn: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/cn.mrs }
-  geolocation-!cn: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/geolocation-!cn.mrs }
-  games-cn: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-games@cn.mrs }
-  private: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/private.mrs }
-  fakeip-filter: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/wwqgtxx/clash-rules@release/fakeip-filter.mrs }
-  google: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/google.mrs }
-  cloudflare: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/cloudflare.mrs }
-  youtube: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/youtube.mrs }
-  googlefcm: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/googlefcm.mrs }
-  ai: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-ai-!cn.mrs }
-  apple-cn: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/apple@cn.mrs }
-  npmjs: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/npmjs.mrs }
-  microsoft-cn: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/microsoft@cn.mrs }
-  nvidia-cn: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/nvidia@cn.mrs }
-  telegram: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/telegram.mrs }
-  tailscale: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/tailscale.mrs }
-  ip-detect: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-ip-geo-detect.mrs }
-  nodejs: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/nodejs.mrs }
-  codeberg: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/codeberg.mrs }
-  microsoft: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/microsoft.mrs }
-  twitter: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/twitter.mrs }
-  github: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/github.mrs }
-  steam: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/steam.mrs }
-  apple: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/apple.mrs }
-  docker: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/docker.mrs }
+  cn: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/cn.mrs }
+  geolocation-!cn: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/geolocation-!cn.mrs }
+  games-cn: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/category-games@cn.mrs }
+  private: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/private.mrs }
+  fakeip-filter: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/fakeip-filter.mrs }
+  google: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/google.mrs }
+  cloudflare: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/cloudflare.mrs }
+  youtube: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/youtube.mrs }
+  googlefcm: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/googlefcm.mrs }
+  ai: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/category-ai-!cn.mrs }
+  apple-cn: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/apple@cn.mrs }
+  npmjs: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/npmjs.mrs }
+  microsoft-cn: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/microsoft@cn.mrs }
+  nvidia-cn: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/nvidia@cn.mrs }
+  telegram: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/telegram.mrs }
+  tailscale: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/tailscale.mrs }
+  ip-detect: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/category-ip-geo-detect.mrs }
+  nodejs: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/nodejs.mrs }
+  codeberg: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/codeberg.mrs }
+  microsoft: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/microsoft.mrs }
+  twitter: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/twitter.mrs }
+  github: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/github.mrs }
+  steam: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/steam.mrs }
+  apple: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/apple.mrs }
+  docker: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/docker.mrs }
 # ip-set
-  twitterip: { <<: *ok-ruleset-ip, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/twitter.mrs }
-  telegramip: { <<: *ok-ruleset-ip, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/telegram.mrs }
-  googleip: { <<: *ok-ruleset-ip, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/google.mrs }
-  privateip: { <<: *ok-ruleset-ip, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/private.mrs }
-  cnip: { <<: *ok-ruleset-ip, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/cn.mrs }
+  twitterip: { <<: *ok-ruleset-ip, url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geoip/twitter.mrs }
+  telegramip: { <<: *ok-ruleset-ip, url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geoip/telegram.mrs }
+  googleip: { <<: *ok-ruleset-ip, url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geoip/google.mrs }
+  privateip: { <<: *ok-ruleset-ip, url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geoip/private.mrs }
+  cnip: { <<: *ok-ruleset-ip, url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geoip/cn.mrs }
 
 rules:
   - AND,((DST-PORT,7890-7894),(IP-CIDR,127.0.0.0/8,no-resolve)),REJECT
