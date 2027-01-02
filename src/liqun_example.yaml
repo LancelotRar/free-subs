@@ -79,6 +79,10 @@ dns:
     '*': system
     'rule-set:private': system
     'rule-set:cn': ['https://dns.alidns.com/dns-query#DIRECT', 'https://doh.pub/dns-query#DIRECT']
+  fallback: ['https://dns.alidns.com/dns-query#DIRECT', 'https://doh.pub/dns-query#DIRECT']
+  fallback-lazy-query: true
+  fallback-filter:
+    geoip: false
 
 hosts:
   'dns.alidns.com': ['223.5.5.5', '223.6.6.6']
