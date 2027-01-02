@@ -181,6 +181,12 @@ rule-providers:
   ip-detect: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-ip-geo-detect.mrs }
   nodejs: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/nodejs.mrs }
   codeberg: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/codeberg.mrs }
+  microsoft: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/microsoft.mrs }
+  twitter: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/twitter.mrs }
+  github: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/github.mrs }
+  steam: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/steam.mrs }
+  apple: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/apple.mrs }
+  docker: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/docker.mrs }
 # ip-set
   telegramip: { <<: *ok-ruleset-ip, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/telegram.mrs }
   googleip: { <<: *ok-ruleset-ip, url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/google.mrs }
@@ -230,6 +236,13 @@ rules:
   - PROCESS-NAME,com.koreplay.mobile,影视app
 # 代理组
   - DOMAIN-SUFFIX,telegram.bz,打包代理
+  - RULE-SET,github,打包代理
+  - RULE-SET,microsoft,打包代理
+  - RULE-SET,steam,打包代理
+  - RULE-SET,apple,打包代理
+  - RULE-SET,docker,打包代理
+  - RULE-SET,twitter,打包代理
+  - RULE-SET,twitterip,打包代理,no-resolve
   - RULE-SET,geolocation-!cn,打包代理
 # 兜底
   - RULE-SET,cn,打包直连
