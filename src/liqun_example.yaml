@@ -56,6 +56,7 @@ tun:
   disable-icmp-forwarding: true
   dns-hijack: ['any:53', 'tcp://any:53']
   stack: mips
+  congestion-controller: bbr3
   route-exclude-address: ['0.0.0.0/8', '10.0.0.0/8', '127.0.0.0/8', '169.254.0.0/16', '172.16.0.0/12', '192.0.0.0/24', '192.88.99.0/24', '192.168.0.0/16', '224.0.0.0/3', '::/127', 'fc00::/7', 'fe80::/10', 'ff00::/8']
 
 dns:
@@ -162,9 +163,10 @@ proxy-groups:
 
 rule-providers:
 # domain-set
-  cn: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/cn.mrs }
   geolocation-!cn: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/geolocation-!cn.mrs }
+  geolocation-cn: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/geolocation-cn.mrs }
   games-cn: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/category-games@cn.mrs }
+  games-download-cn: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/category-game-platforms-download@cn.mrs }
   private: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/private.mrs }
   fakeip-filter: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/fakeip-filter.mrs }
   google: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/google.mrs }
@@ -189,6 +191,9 @@ rule-providers:
   docker: { <<: *ok-ruleset-dn, url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/docker.mrs }
 # ip-set
   twitterip: { <<: *ok-ruleset-ip, url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geoip/twitter.mrs }
+  microsoftip: { <<: *ok-ruleset-ip, url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geoip/microsoft.mrs }
+  appleip: { <<: *ok-ruleset-ip, url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geoip/apple.mrs }
+  steamip: { <<: *ok-ruleset-ip, url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geoip/steam.mrs }
   telegramip: { <<: *ok-ruleset-ip, url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geoip/telegram.mrs }
   googleip: { <<: *ok-ruleset-ip, url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geoip/google.mrs }
   privateip: { <<: *ok-ruleset-ip, url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geoip/private.mrs }
@@ -223,32 +228,37 @@ rules:
   - RULE-SET,games-cn,打包直连
   - RULE-SET,nvidia-cn,打包直连
   - RULE-SET,googlefcm,打包直连
+  - RULE-SET,geolocation-cn,打包直连
+  - RULE-SET,cnip,打包直连
 # 分流组
   - PROCESS-NAME,com.fongmi.android.tv,影视app
   - PROCESS-NAME,com.koreplay.mobile,影视app
-  - RULE-SET,cloudflare,Cloudflare
   - DOMAIN-SUFFIX,opencode.ai,Opencode
+  - RULE-SET,cloudflare,Cloudflare
   - DOMAIN-SUFFIX,models.dev,AI
   - RULE-SET,youtube,Youtube
   - RULE-SET,google,Google
   - RULE-SET,googleip,Google,no-resolve
-  - RULE-SET,ai,AI
   - RULE-SET,telegram,Telegram
   - RULE-SET,telegramip,Telegram,no-resolve
+  - RULE-SET,ai,AI
 # 代理组
   - DOMAIN-SUFFIX,telegram.bz,打包代理
   - RULE-SET,github,打包代理
   - RULE-SET,microsoft,打包代理
+  - RULE-SET,microsoftip,打包代理  
   - RULE-SET,steam,打包代理
+  - RULE-SET,steamip,打包代理  
   - RULE-SET,apple,打包代理
+  - RULE-SET,appleip,打包代理
   - RULE-SET,docker,打包代理
   - RULE-SET,twitter,打包代理
   - RULE-SET,twitterip,打包代理,no-resolve
   - RULE-SET,geolocation-!cn,打包代理
 # 兜底
-  - RULE-SET,cn,打包直连
-  - RULE-SET,cnip,打包直连
   - MATCH,规则之外
+# 禁漏网UDP  
+  - NETWORK,UDP,REJECT
 
 proxies:
   - name: '直连|双栈'
